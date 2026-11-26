@@ -1,0 +1,4 @@
+size,n_lots_with_edge_ring,share_q1,share_median,share_q3,share_min,share_max,n_lots_share_1,n_lots_all_labeled,n_lots_mixed_size
+38x36,89,1.0,1.0,1.0,0.92,1.0,86,71,0
+53x52,61,1.0,1.0,1.0,1.0,1.0,61,57,0
+63x62,64,1.0,1.0,1.0,0.9,1.0,63,42,8
