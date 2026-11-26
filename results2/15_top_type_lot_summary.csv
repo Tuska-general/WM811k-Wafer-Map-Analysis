@@ -1,0 +1,5 @@
+size,top_type,n_lots,share_q1,share_median,share_q3,share_min,share_max,n_lots_share_1,median_wafers_per_lot,median_labeled_per_lot,n_lots_all_labeled,n_lots_mixed_size
+43x42,Edge-Ring,37,0.12,0.32,0.64,0.04,1.0,2,25.0,25.0,36,0
+41x41,Edge-Ring,21,1.0,1.0,1.0,0.96,1.0,20,25.0,24.0,15,4
+25x27,Center,600,1.0,1.0,1.0,0.04,1.0,502,22.0,3.0,61,0
+44x41,Edge-Loc,172,0.04,0.08,0.12,0.04,1.0,2,25.0,25.0,167,0

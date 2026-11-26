@@ -1,0 +1,5 @@
+size,top_type,n_total,n_labeled,n_unlabeled,label_rate,n_maps_no_chip,n_lots_labeled,n_lots_unlabeled,n_lots_both,n_lots_labeled_only,n_lots_unlabeled_only
+43x42,Edge-Ring,1620,1267,353,0.7821,0,58,21,10,48,11
+41x41,Edge-Ring,3167,1463,1704,0.462,0,85,96,31,54,65
+25x27,Center,64083,18781,45302,0.2931,0,1338,3555,1120,218,2435
+44x41,Edge-Loc,7131,6134,997,0.8602,0,256,46,14,242,32
