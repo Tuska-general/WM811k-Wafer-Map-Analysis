@@ -1,4 +1,4 @@
-"""09_size_profile: 원본 WM-811K 전체(811,457행)를 원본 맵 크기별로 정리한다. 모델 학습은 하지 않는다.
+"""11_size_profile: 원본 WM-811K 전체(811,457행)를 원본 맵 크기별로 정리한다. 모델 학습은 하지 않는다.
 
 비유: 창고 전체 상자를 크기별로 줄 세우고, 크기마다 라벨 붙은 상자가 몇 개인지,
 라벨 내용(유형)이 한쪽으로 쏠렸는지, 어느 lot(출고 묶음)에서 왔는지를 센다.
@@ -18,15 +18,15 @@
 읽기 방식: 00_source_check.py의 허용 목록 Unpickler (웨이퍼 맵 칸 값은 읽지 않고 크기만 남김).
 라벨 없음 기준: failureType이 비었거나 '0' (00과 같음). 크기 표기: 08과 같은 '세로x가로'.
 
-출력 (results2/09_*, 기존 결과는 건드리지 않음)
-- 09_size_profile_all.csv / 09_size_profile_1000plus.csv
-- 09_pair_profile_all.csv / 09_pair_profile_1000plus.csv / 09_pair_diesize_check.csv
-- 09_dominant90_lots.csv
-- 09_waferindex_types.csv
-- 09_candidates.csv
-- 09_report.md
+출력 (results2/11_*, 기존 결과는 건드리지 않음)
+- 11_size_profile_all.csv / 11_size_profile_1000plus.csv
+- 11_pair_profile_all.csv / 11_pair_profile_1000plus.csv / 11_pair_diesize_check.csv
+- 11_dominant90_lots.csv
+- 11_waferindex_types.csv
+- 11_candidates.csv
+- 11_report.md
 
-실행: .venv/bin/python scripts/09_size_profile.py   (원본 pkl 읽기에 몇 분)
+실행: .venv/bin/python scripts/11_size_profile.py   (원본 pkl 읽기에 몇 분)
 """
 
 import csv
@@ -273,16 +273,16 @@ def report_sections(t):
     dom_big = [r for r in t["dom"] if r["n_labeled"] >= MIN_LABELED]
     n_same = sum(r["same_dieSize"] for r in t["die"])
     lines = [
-        "# 09 원본 맵 크기 프로필 (스크립트 자동 생성, 모델 학습 없음)", "",
+        "# 11 원본 맵 크기 프로필 (스크립트 자동 생성, 모델 학습 없음)", "",
         f"- 원본 {t['n_rows']:,}행, 서로 다른 크기 {len(t['sizes']):,}가지 "
         f"(라벨 있는 맵이 1장 이상인 크기 {sum(r['n_labeled'] > 0 for r in t['sizes']):,}가지)",
         f"- 라벨 있는 맵 {sum(r['n_labeled'] for r in t['sizes']):,}장",
         "- 몰림 = 라벨 있는 맵 중 가장 많은 유형의 비율 (none 포함). lot 수 = 라벨 있는 맵이 든 lot 수", "",
-        f"## 1. 라벨 {MIN_LABELED:,}장 이상인 크기 ({len(big)}가지, 전체는 09_size_profile_all.csv)", "",
+        f"## 1. 라벨 {MIN_LABELED:,}장 이상인 크기 ({len(big)}가지, 전체는 11_size_profile_all.csv)", "",
         *md_table(big, PROFILE_COLS, PROFILE_HEADS), "",
         f"## 2. 가로세로를 바꾼 쌍으로 묶은 기준 (라벨 {MIN_LABELED:,}장 이상 {len(pbig)}개 그룹)", "",
         f"- 두 방향이 모두 있는 쌍 {len(t['die'])}개, 그중 dieSize 값 집합이 같은 쌍 {n_same}개 "
-        "(09_pair_diesize_check.csv)", "",
+        "(11_pair_diesize_check.csv)", "",
         *md_table(pbig, ["size", "kind"] + PROFILE_COLS[1:], ["크기 그룹", "종류"] + PROFILE_HEADS[1:]), "",
         "### 쌍별 dieSize (값(장수), 라벨 많은 순)", "",
         *md_table(t["die"][:30], ["size_a", "size_b", "n_labeled_a", "n_labeled_b", "dieSize_a", "dieSize_b",
@@ -291,7 +291,7 @@ def report_sections(t):
         f"## 3. 몰림 {DOMINANT_CUT:.0%} 이상인 크기의 lot 분포", "",
         f"- 해당 크기 {len(dom_sizes)}가지 (라벨 {MIN_LABELED:,}장 이상은 "
         f"{len({r['size'] for r in dom_big})}가지). 아래 표는 라벨 {MIN_LABELED:,}장 이상만, "
-        "전체는 09_dominant90_lots.csv", "",
+        "전체는 11_dominant90_lots.csv", "",
         *md_table(dom_big, ["size", "n_labeled", "top_type", "top_share", "n_top_type", "n_lots_top_type",
                             "n_lots_tied_with_rank5", "lot_rank", "lotName", "n_in_lot"],
                   ["크기", "라벨 있음", "유형", "몰림", "그 유형 장수", "그 유형 lot 수", "5위 동점 lot 수",
@@ -333,12 +333,12 @@ def main():
     t["cand"] = candidate_rows(t["sizes"])
     check(t, sizes, wafer_index)
     OUT_DIR.mkdir(exist_ok=True)
-    for name, key in [("09_size_profile_all.csv", "sizes"), ("09_size_profile_1000plus.csv", "big"),
-                      ("09_pair_profile_all.csv", "pairs"), ("09_pair_profile_1000plus.csv", "pair_big"),
-                      ("09_pair_diesize_check.csv", "die"), ("09_dominant90_lots.csv", "dom"),
-                      ("09_waferindex_types.csv", "wi"), ("09_candidates.csv", "cand")]:
+    for name, key in [("11_size_profile_all.csv", "sizes"), ("11_size_profile_1000plus.csv", "big"),
+                      ("11_pair_profile_all.csv", "pairs"), ("11_pair_profile_1000plus.csv", "pair_big"),
+                      ("11_pair_diesize_check.csv", "die"), ("11_dominant90_lots.csv", "dom"),
+                      ("11_waferindex_types.csv", "wi"), ("11_candidates.csv", "cand")]:
         write_csv(name, t[key])
-    (OUT_DIR / "09_report.md").write_text("\n".join(report_sections(t)) + "\n", encoding="utf-8")
+    (OUT_DIR / "11_report.md").write_text("\n".join(report_sections(t)) + "\n", encoding="utf-8")
     print(f"완료: 크기 {len(t['sizes'])}가지, 1,000장 이상 {len(t['big'])}가지, 쌍 {len(t['die'])}개, "
           f"몰림90% 크기 {len({r['size'] for r in t['dom']})}가지, 후보 {len(t['cand'])}가지")
 
