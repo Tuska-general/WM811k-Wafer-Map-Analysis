@@ -1,0 +1,6 @@
+id,size,sentence,phrase_in_text,same_direction,source
+J-1,43x42,골라서 라벨했다는 신호는 보이지 않는다,True,True,results2/15_judgement.md
+J-2,44x41,불량 칩 비율로 보면 라벨 밖에 불량이 몰려 있다는 신호는 없다,True,True,results2/15_judgement.md
+J-3,41x41,라벨이 Edge-Ring lot 쪽에 치우쳤을 가능성이 있다,True,True,results2/15_judgement.md
+J-4,25x27,이 숫자만으로는 실제 경향과 구분되지 않는다,True,True,results2/15_judgement.md
+J-5,63x62,"불량이 적은 웨이퍼가 라벨 밖에 더 남아 있어, 라벨이 Edge-Ring이 뚜렷한 lot 쪽에 치우쳤을 가능성이 있다",True,True,"results2/12_edgering_sizes.csv (Q1 0.0497 vs 0.1222, 판단 파일 없음)"
