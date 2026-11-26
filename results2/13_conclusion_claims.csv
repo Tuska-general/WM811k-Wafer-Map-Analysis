@@ -1,0 +1,37 @@
+id,part,claim,stated,found,source,verdict,note
+1-1,1 크기 분포,원본 맵 수,"811,457","811,457",results2/11_size_profile_all.csv,일치,
+1-2,1 크기 분포,원본 크기 종류,632,632,results2/11_size_profile_all.csv,일치,
+1-3,1 크기 분포,라벨 있는 맵 수,"172,950","172,950",results2/11_size_profile_all.csv,일치,
+1-4,1 크기 분포,라벨 있는 맵의 크기 종류,346,346,results2/11_size_profile_all.csv,일치,
+1-5,1 크기 분포,상위 10개 크기가 라벨 있는 맵에서 차지하는 비율,60.3%,60.3%,"results2/11_size_profile_all.csv (results/10_label_size_report.md에도 같은 값, 커밋 안 됨)",일치,
+1-6,1 불량 분포,"라벨 1,000장 이상 크기 수",31,31,results2/11_size_profile_all.csv,일치,
+1-7,1 불량 분포,그중 none이 최다인 크기 수,27,28,results2/11_size_profile_all.csv,불일치,none이 아닌 크기는 3개(Edge-Ring)뿐. 27은 앞선 대화에서 쌍 묶음 표의 그룹을 섞어 잘못 말한 값
+1-8,1 불량 분포,none 최다 크기의 none 비율 범위,64~98.5%,64.0%~98.5%,results2/11_size_profile_all.csv,일치,
+1-9,1 불량 분포,none 제외 불량 최다 유형 60% 이하 크기 수,24,24,results2/12_candidates.csv,일치,
+1-10,1 불량 분포,그중 최다 유형이 Edge-Loc 또는 Loc인 크기 수,20,20,results2/12_candidates.csv,일치,"나머지: Donut 1, Edge-Ring 3"
+1-11,1 불량 분포,한 유형이 60%를 넘은 크기 수,7,7 (13 재계산 7),"results2/12_defect_dominance_1000plus.csv, results2/13_dominant_defect_sizes.csv",일치,
+1-12,1 Edge-Ring,세 크기의 라벨 있는 맵 중 Edge-Ring 비율,99.7% 이상,최소 99.72%,results2/11_size_profile_all.csv,일치,
+1-13,1 Edge-Ring,Edge-Ring이 나온 lot 수 (38x36/53x52/63x62),89/61/64,89/61/64,results2/12_edgering_lot_share_summary.csv,일치,
+1-14,1 Edge-Ring,라벨 있는 웨이퍼가 전부 Edge-Ring인 lot 수,86/61/63,86/61/63,"results2/12_edgering_lot_share_summary.csv, results2/13_edgering_63x62_same_size.csv",일치,63x62는 같은 크기 웨이퍼만 세도 같음(13 4번)
+1-15,1 라벨링 영향,53x52 라벨률,99.7%,99.7%,results2/12_edgering_sizes.csv,일치,
+1-16,1 라벨링 영향,38x36 라벨률,81.2%,81.2%,results2/12_edgering_sizes.csv,일치,
+1-17,1 라벨링 영향,38x36 라벨 없는 맵의 불량 칩 비율이 라벨된 맵과 거의 같음,(정성),"중앙값 0.1935 vs 0.1926, Q1 0.1814 vs 0.1814, Q3 0.2066 vs 0.2065",results2/12_edgering_sizes.csv,정성 판단,사분위가 거의 같아 표현과 맞음
+1-18,1 라벨링 영향,63x62 라벨률,36.4%,36.4%,results2/12_edgering_sizes.csv,일치,
+1-19,1 라벨링 영향,63x62 라벨 없는 맵만 있는 lot 수,96,96,results2/12_edgering_sizes.csv,일치,
+1-20,1 라벨링 영향,63x62 불량 칩 비율 Q1 (라벨 없음 / 라벨 있음),0.050 / 0.122,0.050 / 0.122,results2/12_edgering_sizes.csv,일치,
+1-21,1 관계 없음,waferIndex별 장수·유형 분포에 뚜렷한 차이 없음,(정성),"번호별 라벨 수 6,854~6,968; 카이제곱 239.5 (자유도 192), p=0.011, Cramér's V=0.013",results2/11_waferindex_types.csv (검정은 13에서 추가),정성 판단,장수가 많아 작은 차이도 p가 작게 나올 수 있음. V가 0에 가까우면 차이의 크기는 작다는 뜻
+1-22,1 관계 없음,가로세로가 바뀐 크기 쌍 수,73,73,results2/11_pair_diesize_check.csv,일치,
+1-23,1 관계 없음,쌍의 dieSize가 다름,(전부 다름으로 읽힘),"72/73 다름, 같은 쌍 68x79/79x68 (dieSize 값 집합 비교)",results2/11_pair_diesize_check.csv,표현 보완,'73쌍 중 72쌍'으로 쓰는 게 정확
+1-24,1 902장과의 관계,원본 Train/Test가 크기별로 크게 갈림,(정성),"라벨 1,000장 이상 31개 크기 중 Test 비율이 10% 이하 또는 90% 이상인 크기 23개",results/10_label_size_counts.csv,근거: 커밋 안 된 파일,Train/Test 장수는 10에만 있음. 10을 지우면 근거가 사라짐
+1-25,1 902장과의 관계,902장은 모두 원본 Test,(전부),9개 유형 모두 {'Test': n},results/00_source_check_summary.txt,일치,
+1-26,1 902장과의 관계,라벨 수 1위 크기,25x27,25x27,results2/11_size_profile_all.csv,일치,
+1-27,1 902장과의 관계,25x27의 902장 안 장수,5,5,results2/08_size_by_type.csv,일치,
+3-1,3 진행 안 함,장수가 충분한 유형은 4~5개뿐,4~5,"후보 24개 크기별 30장 이상 불량 유형 수: 0개 유형 4곳, 1개 유형 3곳, 2개 유형 6곳, 3개 유형 3곳, 4개 유형 5곳, 5개 유형 2곳, 6개 유형 1곳","results2/13_type_lot_concentration.csv, results2/12_candidates.csv",표현 보완,"'충분'을 30장 이상으로 보면 4~5개인 크기는 일부이고, 대부분은 그보다 적음"
+3-2,3 진행 안 함,충분한 유형은 Edge-Loc·Loc·Center·Scratch 위주,(정성),"Loc 18곳, Edge-Loc 17곳, Edge-Ring 7곳, Center 7곳, Scratch 7곳, Donut 2곳, Random 2곳",results2/13_type_lot_concentration.csv,정성 판단,"30장 이상인 (크기, 유형)을 유형별로 센 수"
+3-3,3 진행 안 함,39x37 Donut / Edge-Ring / Near-full 장수,22 / 15 / 15,22 / 15 / 15,results2/12_defect_dominance_1000plus.csv,일치,
+3-4,3 진행 안 함,902장 9개 유형 정확도,77.5%,"77.5% (04 lot 5-fold B, README 대표값)",results/04_lot_split_summary.md,일치,03의 7:3 1회 A 모델도 77.5%라 어느 값인지 문장에 적는 게 좋음
+4-1,4 한계,특정 lot 몇 개에서 나와 한 크기에 몰린 사례는 확인하지 않음,(미확인),"13 3번에서 확인함: 특정 lot 몰림 3건 (38x38 Edge-Ring, 41x45 Edge-Ring, 41x41 Random)",results2/13_type_lot_concentration.csv,갱신 필요,
+4-2,4 한계,크기가 섞인 lot (63x62 관련),8,8,results2/12_edgering_lot_share_summary.csv,일치,섞인 다른 크기 웨이퍼는 모두 라벨 없음(13 4번)
+4-3,4 한계,902장에는 크기 섞인 lot이 없음,0,0 / 520,results2/08_report.md,일치,
+요약-1,요약,Edge-Ring 세 크기는 수십 개 lot에 걸침,수십 개,89/61/64,results2/12_edgering_lot_share_summary.csv,일치,
+2-1,2 해석 / 요약,"두 크기는 실제 경향, 하나는 라벨링 영향 가능성 / 만성 불량 / 제품별 기준선",-,-,-,해석,숫자 대조 대상 아님. 근거는 1-15~1-20
