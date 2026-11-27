@@ -1,0 +1,2 @@
+fold,seed,n_new_lots,n_new,n_auto,n_review,auto_ratio,auto_acc,review_acc,overall_acc,nearfull_recall,n_correct,n_auto_correct,n_true_clustered,n_pred_clustered,n_hit,n_miss,n_false,detect_rate,hit_lots,miss_lots,false_lots
+0,42,98,185,131,54,0.7081081081081081,0.9389312977099237,0.37037037037037035,0.772972972972973,1.0,143,123,9,8,7,2,1,0.7777777777777778,lot44187 lot45612 lot45626 lot46104 lot47485 lot47510 lot47511,lot42358 lot47500,lot45644
